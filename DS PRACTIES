@@ -33,7 +33,219 @@ int main()
     return 0;
 }
 
-2.Given a string s, sort it in ascending  order  and find the starting index of repeated character 
+2.You are given an undirected graph G(V, E) with N vertices and M edges. We need to 
+find the minimum number of edges between a given pair of vertices (u, v).
+Examples: 
+
+Input: For given graph G. Find minimum number of edges between (1, 5).
+#include <stdio.h>
+#include <stdlib.h>
+#define MAX 100
+int queue[MAX], front = -1, rear = -1;
+void enqueue(int x) {
+    if (rear == MAX - 1) return;
+    if (front == -1) front = 0;
+    queue[++rear] = x;
+}
+int dequeue() {
+    if (front == -1 || front > rear) return -1;
+    return queue[front++];
+}
+int isEmpty() {
+    return (front == -1 || front > rear);
+}
+
+int bfs(int n, int adj[n][n], int src, int dest) {
+    int visited[n], dist[n];
+    for (int i = 0; i < n; i++) {
+        visited[i] = 0;
+        dist[i] = -1;
+    }
+    enqueue(src);
+    visited[src] = 1;
+    dist[src] = 0;
+    while (!isEmpty()) {
+        int u = dequeue();
+        for (int v = 0; v < n; v++) {
+            if (adj[u][v] && !visited[v]) {
+                enqueue(v);
+                visited[v] = 1;
+                dist[v] = dist[u] + 1;
+                if (v == dest) return dist[v];
+            }
+        }
+    }
+    return -1;
+}
+
+int main() {
+    int n = 6;
+    int adj[6][6] = {0};
+    adj[0][1] = adj[1][0] = 1;
+    adj[1][4] = adj[4][1] = 1;
+    adj[0][2] = adj[2][0] = 1;
+    adj[2][3] = adj[3][2] = 1;
+    adj[3][4] = adj[4][3] = 1;
+    int src = 0;
+    int dest = 4;
+    int result = bfs(n, adj, src, dest);
+    if (result != -1)
+        printf("Minimum edges between %d and %d: %d\n", src+1, dest+1, result);
+    else
+        printf("No path exists\n");
+    return 0;
+}
+3.Given the head of a singly linked list, return number of nodes present in a linked 
+
+Example 1:
+1->2->3->5->8
+Output 5
+
+#include <stdio.h>
+#include <stdlib.h>
+struct Node {
+    int data;
+    struct Node* next;
+};
+struct Node* createNode(int data) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->next = NULL;
+    return newNode;
+}
+int countNodes(struct Node* head) {
+    int count = 0;
+    struct Node* current = head;
+    while (current != NULL) {
+        count++;
+        current = current->next;
+    }
+    return count;
+}
+int main() {
+    struct Node* head = createNode(1);
+    head->next = createNode(2);
+    head->next->next = createNode(3);
+    head->next->next->next = createNode(5);
+    head->next->next->next->next = createNode(8);
+    printf("%d\n", countNodes(head));
+    return 0;
+}
+4.	Given a number n.  the task is to print the Fibonacci series and the sum of the series  using recursion.  
+
+input: n=10 
+output: Fibonacci series  
+0, 1, 1, 2, 3, 5, 8, 13, 21, 34
+
+Sum: 88
+#include <stdio.h>
+
+int fib(int n)
+{
+    if (n == 0)
+        return 0;
+    else if (n == 1)
+        return 1;
+    else
+        return fib(n - 1) + fib(n - 2);
+}
+int main()
+{
+    int n = 10, i,sum=0;
+    printf("Fibonacci series:\n");
+    for (i = 0; i < n; i++)
+    {
+      printf("%d ",fib(i));
+      sum=sum+fib(i);
+    }
+    printf("\nSum: %d",sum);
+    return 0;
+}
+Questions
+5.
+	You are given an array arr in increasing order. Find the element x from arr using binary search.
+Example 1: arr={ 1,5,6,7,9,10},X=6 
+Output : Element found at location 2
+Example 2: arr={ 1,5,6,7,9,10},X=11 
+Output : Element not found at location 2
+
+
+#include<stdio.h>
+void main()
+{
+  int i,n,key;
+  int st,end,mid;
+  n=5;
+  int a[5]={1,2,3,4,5};
+  key=4;
+  st=0;
+  end=n-1;
+  int found=0;
+  while(st<=end)
+  {
+    mid=(st+end)/2;
+    
+    if (a[mid]==key)
+    {
+      printf("%d is found in position:%d",key,mid);
+      found=1;
+      break;
+    }
+    else if(a[mid]<key)
+    {
+      st=mid+1;
+    }
+    else
+    {
+      end=mid-1;
+    }
+  }
+  if (found==0)
+    printf("%d is not found",key);
+}
+6.
+	Write a program to traverse the nodes present in the following tree in inorder and postorder traversal
+#include <stdio.h>
+#include <stdlib.h>
+struct Node {
+    int data;
+    struct Node* left;
+    struct Node* right;
+};
+struct Node* createNode(int data) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->left = NULL;
+    newNode->right = NULL;
+    return newNode;
+}
+void inorder(struct Node* root) {
+    if (root == NULL) return;
+    inorder(root->left);
+    printf("%d ", root->data);
+    inorder(root->right);
+}
+void postorder(struct Node* root) {
+    if (root == NULL) return;
+    postorder(root->left);
+    postorder(root->right);
+    printf("%d ", root->data);
+}
+int main() {
+    struct Node* root = createNode(3);
+    root->left = createNode(9);
+    root->right = createNode(20);
+    root->right->left = createNode(15);
+    root->right->right = createNode(7);
+    printf("Inorder traversal:\n");
+    inorder(root);
+    printf("\nPostorder traversal:\n");
+    postorder(root);
+    printf("\n");
+    return 0;
+}
+7.
+	Given a string s, sort it in ascending  order  and find the starting index of repeated character 
 Input: s = "tree"
 Output: "eert", starting index 0
 Input: s = "kkj"
@@ -44,8 +256,6 @@ Output: "aaaccc", starting index 0,3
 Example 3:
 Input: s = "Aabb"
 Output: "bbAa",starting index 0,2
-
-output:
 #include <stdio.h>
 #include <string.h>
 
@@ -87,86 +297,340 @@ int main()
     repeatedStartIndex(s);
     return 0;
 }
-
-3.Given a number n.  the task is to print the Fibonacci series and the sum of the series  using recursion.  
-
-input: n=10 
-output: Fibonacci series  
-0, 1, 1, 2, 3, 5, 8, 13, 21, 34
-
-Sum: 88
-
-output:
+Questions
+8.
+Given the head of a singly linked list, return true if it is a palindrome or false otherwise. 
+Example 1: 
+Input: head = [1,2,2,1] 
+Output: true
+Example 2:
+Input: head = [1,2]
+Output: false
+Input: R->A->D->A->R->NULL
+Output: Yes
+Input: C->O->D->E->NULL
+Output: No
 #include <stdio.h>
-
-int fib(int n)
+#include <stdlib.h>
+#include <stdbool.h>
+struct Node 
 {
-    if (n == 0)
-        return 0;
-    else if (n == 1)
-        return 1;
-    else
-        return fib(n - 1) + fib(n - 2);
+    char data;
+    struct Node* next;
+};
+struct Node* createNode(char data) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->next = NULL;
+    return newNode;
 }
-int main()
-{
-    int n = 10, i,sum=0;
-    printf("Fibonacci series:\n");
-    for (i = 0; i < n; i++)
-    {
-      printf("%d ",fib(i));
-      sum=sum+fib(i);
+struct Node* reverseList(struct Node* head) {
+    struct Node* prev = NULL;
+    struct Node* curr = head;
+    struct Node* next = NULL;
+    while (curr != NULL) {
+        next = curr->next;
+        curr->next = prev;
+        prev = curr;
+        curr = next;
     }
-    printf("\nSum: %d",sum);
+    return prev;
+}
+bool isPalindrome(struct Node* head) {
+    if (head == NULL || head->next == NULL) return true;
+
+    struct Node* slow = head;
+    struct Node* fast = head;
+
+    while (fast->next != NULL && fast->next->next != NULL) {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+    struct Node* secondHalf = reverseList(slow->next);
+    struct Node* firstHalf = head;
+
+    while (secondHalf != NULL) {
+        if (firstHalf->data != secondHalf->data) return false;
+        firstHalf = firstHalf->next;
+        secondHalf = secondHalf->next;
+    }
+    return true;
+}
+int main() {
+    struct Node* head1 = createNode('R');
+    head1->next = createNode('A');
+    head1->next->next = createNode('D');
+    head1->next->next->next = createNode('A');
+    head1->next->next->next->next = createNode('R');
+    if (isPalindrome(head1)) printf("Yes\n");
+    else printf("No\n");
+    struct Node* head2 = createNode('C');
+    head2->next = createNode('O');
+    head2->next->next = createNode('D');
+    head2->next->next->next = createNode('E');
+
+    if (isPalindrome(head2)) printf("Yes\n");
+    else printf("No\n");
+
+    return 0;
+}
+Questions
+9.
+	Given the root of a binary search tree and K as input, find Kth smallest element in BST. 
+For example, in the following BST, 
+#include <stdio.h>
+#include <stdlib.h>
+struct Node 
+{
+    int data;
+    struct Node* left;
+    struct Node* right;
+};
+struct Node* createNode(int data) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->left = NULL;
+    newNode->right = NULL;
+    return newNode;
+}
+void kthSmallestUtil(struct Node* root, int k, int* count, int* result) {
+    if (root == NULL || *count >= k) return;
+    kthSmallestUtil(root->left, k, count, result);
+    (*count)++;
+    if (*count == k) {
+        *result = root->data;
+        return;
+    }
+    kthSmallestUtil(root->right, k, count, result);
+}
+int kthSmallest(struct Node* root, int k) {
+    int count = 0, result = -1;
+    kthSmallestUtil(root, k, &count, &result);
+    return result;
+}
+int main() {
+    struct Node* root = createNode(20);
+    root->left = createNode(8);
+    root->right = createNode(22);
+    root->left->left = createNode(4);
+    root->left->right = createNode(12);
+    root->left->right->left = createNode(10);
+    root->left->right->right = createNode(14);
+    int k1 = 3;
+    int k2 = 5;
+    printf("Kth smallest (k=%d): %d\n", k1, kthSmallest(root, k1));
+    printf("Kth smallest (k=%d): %d\n", k2, kthSmallest(root, k2));
+    return 0;
+}
+Questions
+10.
+	Given a string s, find the frequency of characters
+Example 1:
+Input: s = "tree"
+Output t->1, r->1, e->2
+#include <stdio.h>
+#include <string.h>
+int main() 
+{
+    char s[] = "tree";
+    int freq[256] = {0};
+    for (int i = 0; s[i] != '\0'; i++) {
+        freq[(unsigned char)s[i]]++;
+    }
+    for (int i = 0; i < 256; i++) {
+        if (freq[i] > 0) {
+            printf("%c->%d\n", i, freq[i]);
+        }
+    }
+    return 0;
+}
+Questions
+11.
+	Given an unsorted array arr[] with both positive and negative elements, the task 
+is to find the smallest positive number missing from the array.
+Input:  arr[] = {2, 3, 7, 6, 8, -1, -10, 15}
+Output: 1
+Input:  arr[] = { 2, 3, -7, 6, 8, 1, -10, 15 }
+Output: 4
+Input: arr[] = {1, 1, 0, -1, -2}
+Output: 2
+#include <stdio.h>
+int findMissing(int arr[], int n) {
+    int present[n+1];
+    for (int i = 0; i <= n; i++) present[i] = 0;
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > 0 && arr[i] <= n) {
+            present[arr[i]] = 1;
+        }
+    }
+    for (int i = 1; i <= n; i++) {
+        if (present[i] == 0) return i;
+    }
+    return n+1;
+}
+int main() {
+    int arr1[] = {2, 3, 7, 6, 8, -1, -10, 15};
+    int n1 = sizeof(arr1)/sizeof(arr1[0]);
+    printf("Output: %d\n", findMissing(arr1, n1));
+    int arr2[] = {2, 3, -7, 6, 8, 1, -10, 15};
+    int n2 = sizeof(arr2)/sizeof(arr2[0]);
+    printf("Output: %d\n", findMissing(arr2, n2));
+    int arr3[] = {1, 1, 0, -1, -2};
+    int n3 = sizeof(arr3)/sizeof(arr3[0]);
+    printf("Output: %d\n", findMissing(arr3, n3));
+    return 0;
+}
+Questions
+12.
+	Given two integer arrays preorder and inorder where preorder is the preorder 
+traversal of a binary tree and inorder is the inorder traversal of the same tree, 
+construct and return the binary tree
+#include <stdio.h>
+#include <stdlib.h>
+struct Node 
+{
+    int data;
+    struct Node* left;
+    struct Node* right;
+};
+struct Node* createNode(int data) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->left = NULL;
+    newNode->right = NULL;
+    return newNode;
+}
+void kthSmallestUtil(struct Node* root, int k, int* count, int* result) {
+    if (root == NULL || *count >= k) return;
+    kthSmallestUtil(root->left, k, count, result);
+    (*count)++;
+    if (*count == k) {
+        *result = root->data;
+        return;
+    }
+    kthSmallestUtil(root->right, k, count, result);
+}
+int kthSmallest(struct Node* root, int k) {
+    int count = 0, result = -1;
+    kthSmallestUtil(root, k, &count, &result);
+    return result;
+}
+int main() {
+    struct Node* root = createNode(20);
+    root->left = createNode(8);
+    root->right = createNode(22);
+    root->left->left = createNode(4);
+    root->left->right = createNode(12);
+    root->left->right->left = createNode(10);
+    root->left->right->right = createNode(14);
+    int k1 = 3;
+    int k2 = 5;
+    printf("Kth smallest (k=%d): %d\n", k1, kthSmallest(root, k1));
+    printf("Kth smallest (k=%d): %d\n", k2, kthSmallest(root, k2));
+    return 0;
+}
+Questions
+13.
+	Write a program to create and display a linked list
+
+Example 1:
+
+Nodes : 6,7,8,9
+Output: 6->7->8->9
+#include <stdio.h>
+#include <stdlib.h>
+struct Node {
+    int data;
+    struct Node* next;
+};
+struct Node* createNode(int data) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->next = NULL;
+    return newNode;
+}
+int countNodes(struct Node* head) {
+    int count = 0;
+    struct Node* current = head;
+    while (current != NULL) {
+        count++;
+        current = current->next;
+    }
+    return count;
+}
+int main() {
+    struct Node* head = createNode(1);
+    head->next = createNode(2);
+    head->next->next = createNode(3);
+    head->next->next->next = createNode(5);
+    head->next->next->next->next = createNode(8);
+    printf("%d\n", countNodes(head));
+    return 0;
+}
+Questions
+14.
+	Write a program to sort the below numbers in descending order using bubble sort
+Input 4,7,9,1,2
+Output:9,7,4,2,1
+#include <stdio.h>
+void bubbleSort(int arr[], int n) {
+    for (int i = 0; i < n-1; i++) {
+        for (int j = 0; j < n-i-1; j++) {
+            if (arr[j] < arr[j+1]) {
+                int temp = arr[j];
+                arr[j] = arr[j+1];
+                arr[j+1] = temp;
+            }
+        }
+    }
+}
+int main() {
+    int arr[] = {4, 7, 9, 1, 2};
+    int n = sizeof(arr)/sizeof(arr[0]);
+    bubbleSort(arr, n);
+    for (int i = 0; i < n; i++) {
+        printf("%d", arr[i]);
+        if (i < n-1) printf(",");
+    }
+    printf("\n");
     return 0;
 }
 
-4.You are given an array arr in increasing order. Find the element x from arr using binary search.
-Example 1: arr={ 1,5,6,7,9,10},X=6 
-Output : Element found at location 2
-Example 2: arr={ 1,5,6,7,9,10},X=11 
-Output : Element not found at location 2
-
-output:
-#include<stdio.h>
-void main()
-{
-  int i,n,key;
-  int st,end,mid;
-  n=5;
-  int a[5]={1,2,3,4,5};
-  key=4;
-  st=0;
-  end=n-1;
-  int found=0;
-  while(st<=end)
-  {
-    mid=(st+end)/2;
-    
-    if (a[mid]==key)
-    {
-      printf("%d is found in position:%d",key,mid);
-      found=1;
-      break;
+Questions
+15.
+	Given an array of size N-1 such that it only contains distinct integers in the 
+range of 1 to N. Find the missing element.
+Input:
+N = 5
+A[] = {1,2,3,5}
+Output: 4
+Input:
+N = 10
+A[] = {6,1,2,8,3,4,7,10,5}
+Output: 9
+#include <stdio.h>
+int findMissing(int arr[], int n) {
+    int total = n * (n + 1) / 2;
+    int sum = 0;
+    for (int i = 0; i < n - 1; i++) {
+        sum += arr[i];
     }
-    else if(a[mid]<key)
-    {
-      st=mid+1;
-    }
-    else
-    {
-      end=mid-1;
-    }
-  }
-  if (found==0)
-    printf("%d is not found",key);
+    return total - sum;
 }
-
-5.Write a program to find odd number present in the data part of a node
+int main() {
+    int arr1[] = {1, 2, 3, 5};
+    int N1 = 5;
+    printf("Missing element: %d\n", findMissing(arr1, N1));
+    int arr2[] = {6, 1, 2, 8, 3, 4, 7, 10, 5};
+    int N2 = 10;
+    printf("Missing element: %d\n", findMissing(arr2, N2));
+    return 0;
+}
+Questions
+16.
+	Write a program to find odd number present in the data part of a node
 Example Linked List 1->2->3->7
 Output: 1,3,7
-
-output:
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -207,15 +671,371 @@ int main() {
     Odd(head);
     return 0;
 }
+Questions
+17.
+	Write a program to perform insert and delete operations in a queue
+Example : 12,34,56,78
+After insertion of 60  content of the  queue is 12,34,56,78,60
+After deletion of 12 , the contents of the queue : 34,56,78,60
+#include <stdio.h>
 
-6.You have been given a positive integer N. You need to find and print the 
+#define MAX 10
+
+int queue[MAX];
+int front = -1;
+int rear = -1;
+
+void enqueue(int val) {
+    if (rear == MAX - 1)
+        return;
+
+    if (front == -1)
+        front = 0;
+
+    rear++;
+    queue[rear] = val;
+}
+
+int dequeue() {
+    if (front == -1 || front > rear)
+        return -1;
+
+    int val = queue[front];
+    front++;
+    return val;
+}
+
+void display() {
+    for (int i = front; i <= rear; i++) {
+        printf("%d ", queue[i]);
+    }
+    printf("\n");
+}
+
+int main() {
+    enqueue(12);
+    enqueue(34);
+    enqueue(56);
+    enqueue(78);
+
+    display();
+
+    enqueue(60);
+    display();
+
+    dequeue();
+    display();
+
+    return 0;
+}
+
+Questions
+18.
+	Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.
+An input string is valid if:
+1. Open brackets must be closed by the same type of brackets.
+2. Open brackets must be closed in the correct order.
+Input: s = "()"
+Output: true
+Input: s = "()[]{}"
+Output: true
+Input: s = "(]"
+Output: false
+Input: s = "([)]"
+Output: false
+Input: s = "{[]}"
+Output: true
+#include <stdio.h>
+#include <string.h>
+
+int isValid(char *s) {
+    char stack[100];
+    int top = -1;
+
+    for (int i = 0; s[i] != '\0'; i++) {
+        char c = s[i];
+
+        if (c == '(' || c == '{' || c == '[') {
+            stack[++top] = c;
+        } else {
+            if (top == -1)
+                return 0;
+
+            char t = stack[top--];
+
+            if ((c == ')' && t != '(') ||
+                (c == '}' && t != '{') ||
+                (c == ']' && t != '['))
+                return 0;
+        }
+    }
+
+    if (top == -1)
+        return 1;
+    else
+        return 0;
+}
+
+int main() {
+    char s1[] = "()";
+    char s2[] = "()[]{}";
+    char s3[] = "(]";
+    char s4[] = "([)]";
+    char s5[] = "{[]}";
+
+    printf("%s\n", isValid(s1) ? "true" : "false");
+    printf("%s\n", isValid(s2) ? "true" : "false");
+    printf("%s\n", isValid(s3) ? "true" : "false");
+    printf("%s\n", isValid(s4) ? "true" : "false");
+    printf("%s\n", isValid(s5) ? "true" : "false");
+
+    return 0;
+}
+
+Questions
+19.
+	Given a number n, the task is to print the Fibonacci series and the sum of the series using Iterative procedure. 
+input n=10 
+output  
+Fibonacci series   
+0, 1, 1, 2, 3, 5, 8, 13, 21, 34
+Sum: 88
+#include <stdio.h>
+
+int main() {
+    int n = 10;
+    int a = 0, b = 1, c;
+    int sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (i == 0) {
+            printf("%d ", a);
+            sum += a;
+        } else if (i == 1) {
+            printf("%d ", b);
+            sum += b;
+        } else {
+            c = a + b;
+            printf("%d ", c);
+            sum += c;
+            a = b;
+            b = c;
+        }
+    }
+
+    printf("\n%d", sum);
+
+    return 0;
+}
+
+Questions
+20.
+	Given two strings needle and haystack, return the index of the first occurrence 
+of needle in haystack, or -1 if needle is not part of haystack.
+Example 1:
+Input: haystack = "sadbutsad", needle = "sad"
+Output: 0
+Explanation: "sad" occurs at index 0 and 6.
+The first occurrence is at index 0, so we return 0.
+Input: haystack = "leetcode", needle = "leeto"
+Output: -1
+Explanation: "leeto" did not occur in "leetcode", so we return -1.
+#include <stdio.h>
+#include <string.h>
+
+int strStr(char *haystack, char *needle) {
+    int n = strlen(haystack);
+    int m = strlen(needle);
+
+    if (m == 0)
+        return 0;
+
+    for (int i = 0; i <= n - m; i++) {
+        int j = 0;
+        while (j < m && haystack[i + j] == needle[j])
+            j++;
+        if (j == m)
+            return i;
+    }
+
+    return -1;
+}
+
+int main() {
+    char haystack1[] = "sadbutsad";
+    char needle1[] = "sad";
+
+    char haystack2[] = "leetcode";
+    char needle2[] = "leeto";
+
+    printf("%d\n", strStr(haystack1, needle1));
+    printf("%d\n", strStr(haystack2, needle2));
+
+    return 0;
+}
+
+Questions
+21.
+	Implement a first in first out (FIFO) queue using only two stacks. The 
+implemented queue should support all the functions of a normal queue (push, 
+peek, pop, and empty).
+Implement the MyQueue class:
+1. void push(int x) Pushes element x to the back of the queue.
+2. int pop() Removes the element from the front of the queue and returns it.
+3. int peek() Returns the element at the front of the queue.
+4. boolean empty() Returns true if the queue is empty, false otherwise.
+Input
+["MyQueue", "push", "push", "peek", "pop", "empty"]
+[[], [1], [2], [], [], []]
+Output
+[null, null, null, 1, 1, false]
+
+Explanation
+MyQueue myQueue = new MyQueue();
+myQueue.push(1); // queue is: [1]
+myQueue.push(2); // queue is: [1, 2] (leftmost is front of the queue)
+myQueue.peek(); // return 1
+myQueue.pop(); // return 1, queue is [2]
+myQueue.empty(); // return false
+#include <stdio.h>
+#include <stdlib.h>
+
+struct StackNode {
+    int data;
+    struct StackNode* next;
+};
+
+struct MyQueue {
+    struct StackNode* s1;
+    struct StackNode* s2;
+};
+
+struct StackNode* createNode(int data) {
+    struct StackNode* n = (struct StackNode*)malloc(sizeof(struct StackNode));
+    n->data = data;
+    n->next = NULL;
+    return n;
+}
+
+struct MyQueue* MyQueueCreate() {
+    struct MyQueue* q = (struct MyQueue*)malloc(sizeof(struct MyQueue));
+    q->s1 = NULL;
+    q->s2 = NULL;
+    return q;
+}
+
+void pushStack(struct StackNode** top, int val) {
+    struct StackNode* n = createNode(val);
+    n->next = *top;
+    *top = n;
+}
+
+int popStack(struct StackNode** top) {
+    if (*top == NULL)
+        return -1;
+
+    struct StackNode* temp = *top;
+    int val = temp->data;
+    *top = temp->next;
+    free(temp);
+    return val;
+}
+
+int isEmptyStack(struct StackNode* top) {
+    return top == NULL;
+}
+
+void push(struct MyQueue* q, int x) {
+    pushStack(&q->s1, x);
+}
+
+int pop(struct MyQueue* q) {
+    if (isEmptyStack(q->s2)) {
+        while (!isEmptyStack(q->s1)) {
+            int val = popStack(&q->s1);
+            pushStack(&q->s2, val);
+        }
+    }
+    return popStack(&q->s2);
+}
+
+int peek(struct MyQueue* q) {
+    if (isEmptyStack(q->s2)) {
+        while (!isEmptyStack(q->s1)) {
+            int val = popStack(&q->s1);
+            pushStack(&q->s2, val);
+        }
+    }
+    if (q->s2 == NULL)
+        return -1;
+    return q->s2->data;
+}
+
+int empty(struct MyQueue* q) {
+    return isEmptyStack(q->s1) && isEmptyStack(q->s2);
+}
+
+int main() {
+    struct MyQueue* myQueue = MyQueueCreate();
+
+    printf("\nnull\n");
+
+    push(myQueue, 1);
+    printf("null\n");
+
+    push(myQueue, 2);
+    printf("null\n");
+
+    printf("%d\n", peek(myQueue));
+
+    printf("%d\n", pop(myQueue));
+
+    if (empty(myQueue))
+        printf("true\n");
+    else
+        printf("false\n");
+
+    return 0;
+}
+
+Questions
+22.
+	Given an array arr, sort the elements in descending order using bubblesort.
+
+Arr=[9,10,-9,23,67,-90]
+Output:[67,23,10,9,-9,-90]
+#include <stdio.h>
+
+int main() {
+    int arr[] = {9, 10, -9, 23, 67, -90};
+    int n = 6;
+
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] < arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}
+
+Questions
+23.
+	You have been given a positive integer N. You need to find and print the 
 Factorial of this number without using recursion. The Factorial of a positive 
 integer N refers to the product of all number in the range from 1 to N.
 Input: N=2
 Output: 2
 Input: N=4
 Output: 24
-
 #include<stdio.h>
 int fact(int N)
 {
@@ -233,11 +1053,154 @@ int main()
   return 0;
 }
 
-7.Find the factorial of a number using iterative procedure
+Questions
+24.
+	Given an array arr, sort the elements in ascending order using Bubble sort. 
+Arr=[9,10,-9,23,67,-90] 
+Output:[-90,-9,9,10,23,67]
+#include <stdio.h>
+
+int main() {
+    int arr[] = {9, 10, -9, 23, 67, -90};
+    int n = 6;
+
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}
+
+Questions
+25.
+	Design a stack that supports push, pop, top, and retrieving the minimum element in constant time.
+Implement the MinStack class:
+1. MinStack() initializes the stack object.
+2. void push(int val) pushes the element val onto the stack.
+3. void pop() removes the element on the top of the stack.
+4. int top() gets the top element of the stack.
+5. int getMin() retrieves the minimum element in the stack.
+Input
+["MinStack","push","push","push","getMin","pop","top","getMin"]
+[[],[-2],[0],[-3],[],[],[],[]]
+Output
+[null,null,null,null,-3,null,0,-2]
+Explanation
+MinStack minStack = new MinStack();
+minStack.push(-2);
+minStack.push(0);
+minStack.push(-3);
+minStack.getMin(); // return -3
+minStack.pop();
+minStack.top();    // return 0
+minStack.getMin(); // return -2
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* next;
+};
+
+struct MinStack {
+    struct Node* top;
+    struct Node* minTop;
+};
+
+struct Node* createNode(int data) {
+    struct Node* n = (struct Node*)malloc(sizeof(struct Node));
+    n->data = data;
+    n->next = NULL;
+    return n;
+}
+
+struct MinStack* MinStackCreate() {
+    struct MinStack* s = (struct MinStack*)malloc(sizeof(struct MinStack));
+    s->top = NULL;
+    s->minTop = NULL;
+    return s;
+}
+
+void push(struct MinStack* s, int val) {
+    struct Node* n = createNode(val);
+    n->next = s->top;
+    s->top = n;
+
+    if (s->minTop == NULL || val <= s->minTop->data) {
+        struct Node* m = createNode(val);
+        m->next = s->minTop;
+        s->minTop = m;
+    }
+}
+
+void pop(struct MinStack* s) {
+    if (s->top == NULL)
+        return;
+
+    int val = s->top->data;
+    struct Node* temp = s->top;
+    s->top = s->top->next;
+    free(temp);
+
+    if (s->minTop && val == s->minTop->data) {
+        struct Node* m = s->minTop;
+        s->minTop = s->minTop->next;
+        free(m);
+    }
+}
+
+int top(struct MinStack* s) {
+    if (s->top == NULL)
+        return -1;
+    return s->top->data;
+}
+
+int getMin(struct MinStack* s) {
+    if (s->minTop == NULL)
+        return -1;
+    return s->minTop->data;
+}
+
+int main() {
+    struct MinStack* minStack = MinStackCreate();
+
+    printf("\nnull\n");
+
+    push(minStack, -2);
+    printf("null\n");
+
+    push(minStack, 0);
+    printf("null\n");
+
+    push(minStack, -3);
+    printf("null\n");
+
+    printf("%d\n", getMin(minStack));
+
+    pop(minStack);
+    printf("null\n");
+
+    printf("%d\n", top(minStack));
+    printf("%d\n", getMin(minStack));
+
+    return 0;
+}
+
+Questions
+26.
+	Find the factorial of a number using iterative procedure
 Input : 3
 Output: 6
-
-output;
 #include<stdio.h>
  int main()
  {
@@ -249,16 +1212,204 @@ output;
    }
    printf("The factorial of %d",fact);
  }
+Questions
+27.
+	Given the head of a linked list, insert the node in nth place and return its head. 
+Input: head = [1,3,2,3,4,5], p=3 n = 2 
+Output: [1,3,2,3,4,5] 
+Input: head = [1], p = 0, n = 1 
+Output: [0,1] 
+Input: head = [1,2], p=3, n = 3 
+Output: [1,2,3] 
 
-8.Given two sorted arrays nums1 and nums2 of size m and n respectively, return the sum of these two arrays
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* next;
+};
+
+struct Node* createNode(int data) {
+    struct Node* n = (struct Node*)malloc(sizeof(struct Node));
+    n->data = data;
+    n->next = NULL;
+    return n;
+}
+
+struct Node* insertAtPosition(struct Node* head, int p, int n) {
+    struct Node* newNode = createNode(p);
+
+    if (n == 1) {
+        newNode->next = head;
+        return newNode;
+    }
+
+    struct Node* temp = head;
+
+    for (int i = 1; i < n - 1 && temp != NULL; i++)
+        temp = temp->next;
+
+    if (temp == NULL)
+        return head;
+
+    newNode->next = temp->next;
+    temp->next = newNode;
+
+    return head;
+}
+
+void printList(struct Node* head) {
+    while (head) {
+        printf("%d ", head->data);
+        head = head->next;
+    }
+}
+
+int main() {
+    int arr[] = {1, 3, 2, 3, 4, 5};
+    int n = 6;
+
+    struct Node* head = createNode(arr[0]);
+    struct Node* temp = head;
+
+    for (int i = 1; i < n; i++) {
+        temp->next = createNode(arr[i]);
+        temp = temp->next;
+    }
+
+    head = insertAtPosition(head, 0, 1);
+    printList(head);
+
+    return 0;
+}
+
+Questions
+28.
+	Given the head of a singly linked list and two integers left and right where left <= right, reverse the nodes of the list from position left to position right, and return the reversed list.
+
+Input: head = [1, 2, 3, 4, 5], left = 2, right = 4
+Output: [1, 4, 3, 2, 5]
+
+Input: head = [5], left = 1, right = 1
+Output: [5] 
+
+Input : [10,20,30,40,50,60,70], left = 3, right = 6
+Output : [10,20,60,50,40,30,70]
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* next;
+};
+
+struct Node* reverseBetween(struct Node* head, int left, int right) {
+    if (head == NULL || left == right)
+        return head;
+
+    struct Node dummy;
+    dummy.next = head;
+
+    struct Node* prev = &dummy;
+
+    for (int i = 1; i < left; i++)
+        prev = prev->next;
+
+    struct Node* curr = prev->next;
+    struct Node* nextNode = NULL;
+
+    for (int i = 0; i < right - left; i++) {
+        nextNode = curr->next;
+        curr->next = nextNode->next;
+        nextNode->next = prev->next;
+        prev->next = nextNode;
+    }
+
+    return dummy.next;
+}
+
+struct Node* createNode(int data) {
+    struct Node* n = (struct Node*)malloc(sizeof(struct Node));
+    n->data = data;
+    n->next = NULL;
+    return n;
+}
+
+void printList(struct Node* head) {
+    while (head) {
+        printf("%d ", head->data);
+        head = head->next;
+    }
+}
+
+int main() {
+    int arr[] = {10, 20, 30, 40, 50, 60, 70};
+    int n = 7;
+
+    struct Node* head = createNode(arr[0]);
+    struct Node* temp = head;
+
+    for (int i = 1; i < n; i++) {
+        temp->next = createNode(arr[i]);
+        temp = temp->next;
+    }
+
+    head = reverseBetween(head, 3, 6);
+    printList(head);
+
+    return 0;
+}
+Questions
+29.
+	You are given with the following linked list
+123
+
+The digits are stored in the above order,  you are asked to print the list in reverse order. 
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+void printReverse(struct Node *head) {
+    if (head == NULL)
+        return;
+    printReverse(head->next);
+    printf("%d ", head->data);
+}
+
+int main() {
+    struct Node *head = NULL, *second = NULL, *third = NULL;
+
+    head = (struct Node *)malloc(sizeof(struct Node));
+    second = (struct Node *)malloc(sizeof(struct Node));
+    third = (struct Node *)malloc(sizeof(struct Node));
+
+    head->data = 2;
+    head->next = second;
+
+    second->data = 4;
+    second->next = third;
+
+    third->data = 3;
+    third->next = NULL;
+
+    printReverse(head);
+
+    return 0;
+}
+Questions
+30.
+Given two sorted arrays nums1 and nums2 of size m and n respectively, return the sum of these two arrays
 Example 1:
 Input: nums1 = [1,3], nums2 = [2]
 Output: 6
 Example 2:
 Input: nums1 = [1,2], nums2 = [3,4]
 Output: 10
-
-output:
 #include <stdio.h>
 
 int main() {
